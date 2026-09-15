@@ -337,7 +337,7 @@ img {
 /*=============== SOBRE NÓS ===============*/
 
 .about-container {
-  row-gap: 8rem;
+  row-gap: 3rem;
 }
 
 .about-data {
@@ -345,44 +345,52 @@ img {
 }
 
 .about-description {
-  margin-bottom: 2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
 }
 
 .about-list {
-  text-align: initial;
-  grid-template-columns: repeat(2, 130px);
-  justify-content: center;
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   margin-bottom: 2.5rem;
+  text-align: left;
 }
 
 .about-list-item {
   display: flex;
-  column-gap: .5rem;
+  align-items: flex-start;
+  column-gap: .65rem;
   color: var(--title-color);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
 }
 
 .about-list-item i {
-  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: .1rem;
   color: var(--first-color);
+  font-size: 1.25rem;
 }
 
-.about-images {
-  position: relative;
+.about-image {
+  width: 100%;
+  max-width: 560px;
   justify-self: center;
+  overflow: hidden;
 }
 
-.about-img-1 {
-  width: 200px;
-  border: 5px solid var(--body-color);
-  position: absolute;
-  top: -5rem;
-  left: 6rem;
+.about-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
 }
 
-.about-img-2 {
-  width: 250px;
-  margin-right: 2.5rem;
+.about-image:hover .about-img {
+  transform: scale(1.025);
 }
 
 /*=============== SERVIÇOS ===============*/
@@ -775,7 +783,7 @@ img {
   }
 
   .about-list {
-    grid-template-columns: repeat(1, 200px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-img-1 {
@@ -849,6 +857,10 @@ img {
 }
 
 @media screen and (min-width: 768px) {
+  .about-image {
+    max-width: 650px;
+  }
+
   .nav-menu {
     width: 50%;
   }
@@ -875,6 +887,35 @@ img {
   }
 }
 
+@media screen and (min-width: 900px) {
+  .about-container {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, .9fr);
+    align-items: center;
+    column-gap: 4rem;
+  }
+
+  .about-data {
+    text-align: left;
+  }
+
+  .about-data .section-title,
+  .about-data .section-subtitle {
+    text-align: left;
+  }
+
+  .about-description {
+    margin-inline: 0;
+  }
+
+  .about-image {
+    max-width: none;
+  }
+
+  .about-img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
 @media screen and (min-width: 768px) and (max-width: 1149px) {
   .home-images {
     position: relative;
@@ -895,7 +936,7 @@ img {
     left: auto;
     right: auto;
     bottom: auto;
-    
+
   }
 
   .home-img-1 {
@@ -1034,15 +1075,15 @@ img {
     order: -1;
   }
 
-  .about-img-1 {
-    width: 370px;
-    border-width: 10px;
-    top: -9rem;
-    left: 11rem;
+  .about-container {
+    grid-template-columns: minmax(0, 500px) minmax(0, 500px);
+    justify-content: space-between;
+    column-gap: 6rem;
+    padding-block: 4rem 2rem;
   }
 
-  .about-img-2 {
-    width: 470px;
+  .about-image {
+    width: 100%;
   }
 
   .about-data,
@@ -1197,5 +1238,15 @@ img {
     position: absolute;
     top: 1rem;
     right: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-img {
+    transition: none;
+  }
+
+  .about-image:hover .about-img {
+    transform: none;
   }
 }
