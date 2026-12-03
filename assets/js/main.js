@@ -164,7 +164,7 @@ if (typeof ScrollReveal === "function" && !prefersReducedMotion) {
     distance: "100px",
     duration: 2500,
     delay: 400,
-    reset: true,
+    reset: false,
   });
 
   sr.reveal(

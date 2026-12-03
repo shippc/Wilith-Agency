@@ -539,7 +539,7 @@ img {
 
 .projects-img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -641,19 +641,10 @@ img {
     color 0.4s;
 }
 
-.projects-button i {
-  font-size: 1.5rem;
-  transition: transform 0.4s;
-}
-
 .projects-button:hover,
 .projects-button:focus-visible {
   background-color: var(--white-color);
   color: var(--black-color);
-}
-
-.projects-button:hover i {
-  transform: translateX(5px);
 }
 
 /*=============== CONTATO ===============*/
@@ -1302,9 +1293,9 @@ img {
 
   .projects-container {
     width: calc(100% - 3rem);
-    max-width: 1320px;
+    max-width: 1200px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 2rem;
+    column-gap: 1.5rem;
     padding-block: 5rem 2.5rem;
   }
 
@@ -1312,8 +1303,20 @@ img {
     border-width: 3px;
   }
 
+  .projects-img {
+    aspect-ratio: 16 / 9;
+  }
+
   .projects-data {
-    padding: 2rem 1.5rem 4rem;
+    padding: 1.5rem;
+  }
+
+  .projects-text {
+    margin-bottom: 1.25rem;
+  }
+
+  .projects-link {
+    padding-top: 0.75rem;
   }
 
   .contact :is(.section-title, .section-subtitle) {
