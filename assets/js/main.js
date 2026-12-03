@@ -104,3 +104,8 @@ sr.reveal(`.home-images`, { origin: "bottom", delay: 1000 });
 sr.reveal(`.about-image, .contact-img`, { origin: "left" });
 sr.reveal(`.about-data, .contact-data`, { origin: "right" });
 sr.reveal(`.projects-card`, { interval: 100 });
+sr.reveal(`.projects-actions`, {
+  origin: "bottom",
+  distance: "30px",
+  delay: 200,
+});
