@@ -619,6 +619,43 @@ img {
   transform: translateX(6px);
 }
 
+.projects-actions {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 3rem;
+}
+
+.projects-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.5rem;
+  padding: 1rem 2rem;
+  background-color: transparent;
+  border: 1px solid var(--white-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    color 0.4s;
+}
+
+.projects-button i {
+  font-size: 1.5rem;
+  transition: transform 0.4s;
+}
+
+.projects-button:hover,
+.projects-button:focus-visible {
+  background-color: var(--white-color);
+  color: var(--black-color);
+}
+
+.projects-button:hover i {
+  transform: translateX(5px);
+}
+
 /*=============== CONTATO ===============*/
 
 .contact-container {
