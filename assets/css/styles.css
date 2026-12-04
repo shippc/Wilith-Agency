@@ -1110,6 +1110,38 @@ img {
   }
 }
 
+@media screen and (max-width: 767px) {
+  .services-container {
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .services-data {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .services-description {
+    max-width: 100%;
+    margin-inline: auto;
+    line-height: 1.5;
+  }
+
+  .services-swiper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .services-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .about-image {
     max-width: 650px;
