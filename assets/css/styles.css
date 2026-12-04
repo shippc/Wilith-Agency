@@ -649,69 +649,103 @@ img {
 
 /*=============== CONTATO ===============*/
 
+.contact {
+  background-color: var(--body-color);
+}
+
 .contact-container {
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 3rem;
   padding-block: 1.5rem 3rem;
 }
 
-.contact-img {
-  width: 320px;
-  justify-self: center;
+.contact-header {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.contact-header .section-title {
+  margin-bottom: 0;
 }
 
 .contact-data {
-  grid-template-columns: 230px;
-  justify-content: center;
-  row-gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
 .contact-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background-color: var(--container-color);
-  border: 2px solid var(--gray-border);
-  padding: 1.5rem 2rem;
-  text-align: center;
+  border: 3px solid var(--gray-border);
+  padding: 2rem 1.5rem;
   transition: border-color 0.4s;
 }
 
-.contact-card:hover {
+.contact-card:hover,
+.contact-card:focus-within {
   border-color: var(--first-color);
 }
 
 .contact-icon {
-  width: 48px;
-  height: 48px;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   background-color: var(--black-color);
   color: var(--white-color);
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  margin: 0 auto 1.25rem;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .contact-title {
-  font-size: var(--h2-font-size);
-  margin-bottom: 0.5rem;
+  color: var(--title-color);
+  font-size: var(--h1-font-size);
+  font-weight: var(--font-bold);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
 }
 
-.contact-info {
-  font-size: normal;
+.contact-text {
+  color: var(--text-color);
+  font-size: var(--normal-font-size);
+  line-height: 1.5;
+  margin-bottom: 2rem;
 }
 
-.contact-social {
-  display: flex;
-  justify-content: center;
+.contact-link {
+  display: inline-flex;
+  align-items: center;
   column-gap: 1rem;
+  margin-top: auto;
+  color: hsl(46, 80%, 30%);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.4s;
 }
 
-.contact-social-link {
-  font-size: 1.5rem;
-  color: var(--first-color);
-  transition: transform 4s;
+.contact-link i {
+  flex-shrink: 0;
+  font-size: 1.75rem;
+  transition: transform 0.4s;
 }
 
-.contact-social-link:hover {
-  transform: translateY(-0.25rem);
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--title-color);
+}
+
+.contact-link:hover i,
+.contact-link:focus-visible i {
+  transform: translateX(6px);
 }
 
 /*=============== RODAPÉ ===============*/
@@ -992,8 +1026,7 @@ img {
   .home-container,
   .about-container,
   .services-container,
-  .projects-container,
-  .contact-container {
+  .projects-container {
     grid-template-columns: 360px;
     justify-content: center;
   }
@@ -1025,7 +1058,13 @@ img {
   }
 
   .contact-data {
-    grid-template-columns: repeat(2, 240px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-card:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 1.5rem) / 2);
+    justify-self: center;
   }
 
   .footer-container {
@@ -1319,16 +1358,47 @@ img {
     padding-top: 0.75rem;
   }
 
-  .contact :is(.section-title, .section-subtitle) {
-    text-align: initial;
+  .contact-container {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4rem;
+    padding-block: 2rem 5rem;
   }
 
-  .contact-container {
-    grid-template-columns: 530px 515px;
-    justify-content: initial;
-    align-items: flex-start;
-    column-gap: 3.5rem;
-    padding-block: 3.5rem 4rem;
+  .contact-header {
+    grid-template-columns: 1fr 1.1fr;
+    column-gap: 3rem;
+    text-align: left;
+  }
+
+  .contact-header :is(.section-title, .section-subtitle) {
+    text-align: left;
+  }
+
+  .contact-header .section-title {
+    font-size: 2.75rem;
+  }
+
+  .contact-data {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .contact-card {
+    min-height: 265px;
+    padding: 2rem 1.75rem;
+  }
+
+  .contact-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .contact-title {
+    font-size: 2rem;
+  }
+
+  .contact-text {
+    margin-bottom: 2rem;
   }
 
   .contact-img {
